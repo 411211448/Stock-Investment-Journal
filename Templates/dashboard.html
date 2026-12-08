@@ -971,7 +971,7 @@
                 </div>
               </div>
               <div style="font-size:.78rem;color:var(--text-sub);margin-top:12px;line-height:1.6">
-                每 60 秒重新查詢一次。報價由 Yahoo Finance 提供，更新頻率及延遲依資料來源而定；非保證即時成交價。休市期間顯示最近可取得的交易日行情。
+                每 60 秒重新查詢一次。優先查詢 Yahoo Finance；若來源不可用，顯示資料庫最近可取得的歷史收盤價及其日期，非即時成交價。
               </div>
             </div>
 
@@ -1428,7 +1428,7 @@
           priceEl.textContent = 'NT$ ' + money(data.price);
           const change = Number(data.change);
           const pct = Number(data.change_percent);
-          if (Number.isFinite(change) && Number.isFinite(pct)) {
+          if (data.change != null && data.change_percent != null && Number.isFinite(change) && Number.isFinite(pct)) {
             const sign = change > 0 ? '+' : '';
             changeEl.textContent = `${sign}${money(change)}（${sign}${pct.toFixed(2)}%）`;
             // 台股慣例：上漲紅色、下跌綠色

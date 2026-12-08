@@ -444,6 +444,46 @@ def journal():
 # 將 app.py 原本整段 @app.route('/api/get_price') 到 get_price() 函式替換成以下版本。
 # 會保留原本 data['price'] 欄位，故首頁/交易日誌原有自動帶價功能仍可使用。
 
+def cached_price_response(raw_symbol):
+    """Use dated local closing prices only when live quote is unavailable."""
+    code = raw_symbol.upper().strip().removesuffix('.TWO').removesuffix('.TW')
+    try:
+        path = os.path.join(basedir, 'stock_prices.db')
+        if not os.path.isfile(path):
+            return None
+        cutoff = (datetime.utcnow() + timedelta(hours=8)).strftime('%Y-%m-%d')
+        with sqlite3.connect(path) as conn:
+            rows = conn.execute("""
+                SELECT trade_date, close FROM (
+                    SELECT trade_date, close, 0 AS priority FROM stock_daily_cache WHERE symbol = ?
+                    UNION ALL
+                    SELECT trade_date, close, 1 AS priority FROM stock_price_history WHERE symbol = ?
+                ) WHERE trade_date <= ? AND close > 0
+                ORDER BY trade_date DESC, priority ASC
+            """, (code, code, cutoff)).fetchall()
+        prices = {}
+        for day, value in rows:
+            if day and math.isfinite(float(value)):
+                prices.setdefault(day, float(value))
+        if not prices:
+            return None
+        latest = list(prices.items())
+        day, price = latest[0]
+        previous = latest[1][1] if len(latest) > 1 else None
+        change = round(price - previous, 2) if previous else None
+        return jsonify({
+            'price': round(price, 2), 'previous_close': previous,
+            'change': change,
+            'change_percent': round((price - previous) / previous * 100, 2) if previous else None,
+            'market_state': 'CACHED', 'market_label': '歷史收盤價（行情來源暫不可用）',
+            'data_date': day, 'source': 'local_cache',
+            'updated_at': (datetime.utcnow() + timedelta(hours=8)).strftime('%H:%M:%S'),
+        })
+    except Exception:
+        app.logger.exception('本機行情備援讀取失敗')
+        return None
+
+
 @app.route('/api/get_price')
 @login_required
 def get_price():
@@ -458,8 +498,12 @@ def get_price():
         ticker = None
         info = {}
         for symbol in candidates:
-            candidate = yf.Ticker(symbol)
-            candidate_info = candidate.info or {}
+            try:
+                candidate = yf.Ticker(symbol)
+                candidate_info = candidate.info or {}
+            except Exception:
+                app.logger.warning('Yahoo quote unavailable: %s', symbol)
+                continue
             candidate_price = (
                 candidate_info.get('currentPrice')
                 or candidate_info.get('regularMarketPrice')
@@ -471,6 +515,9 @@ def get_price():
                 break
 
         if ticker is None:
+            fallback = cached_price_response(raw_symbol)
+            if fallback is not None:
+                return fallback
             return jsonify({'price': None, 'error': '目前查無此股票行情'}), 404
 
         price = (
@@ -513,11 +560,14 @@ def get_price():
             'market_state': state,
             'market_label': market_labels.get(state, '最近可取得行情'),
             'data_date': data_date,
-            'updated_at': datetime.now().strftime('%H:%M:%S'),
+            'updated_at': (datetime.utcnow() + timedelta(hours=8)).strftime('%H:%M:%S'),
         })
 
     except Exception:
         app.logger.exception('API 取得現價失敗：%s', raw_symbol)
+        fallback = cached_price_response(raw_symbol)
+        if fallback is not None:
+            return fallback
         return jsonify({'price': None, 'error': '行情來源暫時無法連線'}), 502
 
 
