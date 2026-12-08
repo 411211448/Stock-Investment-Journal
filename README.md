@@ -1,10 +1,21 @@
-## 🌐 線上系統展示｜Live Demo
 
-[![立即體驗線上系統](https://img.shields.io/badge/立即體驗-線上系統-6759D1?style=for-the-badge&logo=render&logoColor=white)](https://stock-investment-journal.onrender.com)
+<h2 align="center">🌐 線上系統展示｜Live Demo</h2>
 
-> 無須下載程式，即可直接體驗股票投資日誌系統。首次開啟可能因免費伺服器休眠而較慢，請使用測試帳號及虛擬交易資料。
+<p align="center">
+  <a href="https://stock-investment-journal.onrender.com">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-立即體驗線上系統-6759D1?style=for-the-badge&logo=render&logoColor=white" width="420" alt="立即體驗線上系統">
+  </a>
+</p>
+
+<h3 align="center">免下載・免安裝・直接操作</h3>
+
+<p align="center">
+首次開啟可能因免費伺服器休眠而較慢。<br>
+請使用測試帳號及虛擬交易資料。
+</p>
 
 ---
+
 
 # 股票投資學習日誌系統平台
 
