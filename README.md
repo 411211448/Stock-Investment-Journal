@@ -13,12 +13,6 @@
   </a>
 </p>
 
-<p align="center">
-  <a href="https://youtu.be/r60zYjAJhT0">
-    <img src="https://img.youtube.com/vi/r60zYjAJhT0/hqdefault.jpg" width="650" alt="專題介紹影片預覽">
-  </a>
-</p>
-
 ---
 
 # 股票投資學習日誌系統平台
