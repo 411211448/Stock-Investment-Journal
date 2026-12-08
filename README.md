@@ -3,20 +3,15 @@
 
 <p align="center">
   <a href="https://stock-investment-journal.onrender.com">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-立即體驗線上系統-6759D1?style=for-the-badge&logo=render&logoColor=white" width="450" alt="立即體驗線上系統">
+    <img src="https://img.shields.io/badge/立即體驗線上系統-6759D1?style=for-the-badge" width="350" alt="立即體驗線上系統">
   </a>
 </p>
 
 <h3 align="center">免下載・免安裝・直接操作</h3>
 
 <p align="center">
-首次開啟可能因免費伺服器休眠而較慢。<br>
-請使用測試帳號及虛擬交易資料。
-</p>
-
-<p align="center">
   <a href="https://youtu.be/r60zYjAJhT0">
-    <img src="https://img.shields.io/badge/PROJECT_VIDEO-觀看專題介紹影片-FF0000?style=for-the-badge&logo=youtube&logoColor=white" width="450" alt="觀看專題介紹影片">
+    <img src="https://img.shields.io/badge/觀看專題介紹影片-FF0000?style=for-the-badge" width="350" alt="觀看專題介紹影片">
   </a>
 </p>
 
@@ -26,17 +21,7 @@
   </a>
 </p>
 
-<p align="center">
-  <b>▲ 點擊上方圖片即可觀看完整專題介紹影片</b>
-</p>
-
-<p align="center">
-股票搜尋 × 交易日誌 × 選股策略 × 個股分析
-</p>
-
 ---
-
-
 
 # 股票投資學習日誌系統平台
 
