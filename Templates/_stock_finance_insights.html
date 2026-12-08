@@ -1,0 +1,74 @@
+{# 精簡版：不顯示成交量、預估本益比、月營收柱狀圖。其他官方數值照常顯示。 #}
+{% if stock_insights is defined and stock_insights %}
+<section id="stock-insights" aria-label="個股數據總覽">
+  <div class="sfi-head">
+    <div>
+      <p class="sfi-small">STOCK OVERVIEW</p>
+      <h2>個股數據總覽 <span class="sfi-code">{{ stock_insights.code }}</span></h2>
+      <p class="sfi-desc">最新收盤資訊及五項核心財務指標｜已公布的數據才顯示，並保留資料日期</p>
+    </div>
+    <form method="post" action="{{ url_for('refresh_company_finance', symbol=stock_insights.code) }}">
+      <input type="hidden" name="csrf_token" value="{{ finance_csrf_token }}">
+      <button class="sfi-update" name="scope" value="summary" type="submit">↻ 更新財務資料</button>
+    </form>
+  </div>
+  <div class="sfi-divider"></div>
+  <div class="sfi-section-head">市場資訊 <span>本機快取，非即時報價</span></div>
+  <div class="sfi-grid sfi-market">
+    <article class="sfi-tile sfi-price">
+      <div class="sfi-label">最近收盤價</div>
+      <div class="sfi-value">{{ stock_insights.overview.close }}</div>
+      <div class="sfi-note {{ 'sfi-warn' if stock_insights.overview.quote_stale else '' }}">{{ stock_insights.overview.close_note }}</div>
+    </article>
+    <article class="sfi-tile">
+      <div class="sfi-label">近三年現金股利發放次數</div>
+      <div class="sfi-value">{{ stock_insights.overview.dividends }}</div>
+      <div class="sfi-note">{{ stock_insights.overview.dividends_note }}</div>
+    </article>
+  </div>
+  <div class="sfi-section-head">五項核心指標 <span>官方估值日期：{{ stock_insights.overview.official_date }}；其他來源見卡片說明</span></div>
+  <div class="sfi-grid sfi-finance">
+    {% for item in stock_insights.metrics %}
+    <article class="sfi-tile">
+      <div class="sfi-label">{{ item.label }}</div>
+      <div class="sfi-value {{ 'sfi-empty' if item.value == '尚無資料' else '' }}">{{ item.value }}</div>
+      <div class="sfi-note" title="{{ item.note }}">{{ item.note }}</div>
+    </article>
+    {% endfor %}
+  </div>
+  <footer class="sfi-footer">
+    <span>財務資料可能有公布延遲；EPS 會註明單季／累計期間。無資料時不填入假數字。</span>
+    {% if stock_insights.overview.quote_stale %}<span class="sfi-warn">收盤價較舊，可執行 download_daily_prices.py 更新。</span>{% endif %}
+  </footer>
+</section>
+<style>
+#stock-insights{background:#1c1e2e;border:1px solid #2e3248;border-radius:14px;padding:24px;margin:22px 0;color:#f1f5ff}
+#stock-insights *{box-sizing:border-box}
+#stock-insights .sfi-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#stock-insights .sfi-small{color:#92a5c7;letter-spacing:2px;font-weight:700;font-size:10px;margin:0 0 7px}
+#stock-insights h2{font-size:21px;margin:0 0 6px}
+#stock-insights .sfi-code{font-size:12px;color:#b2d2ff;background:#283755;border-radius:6px;padding:5px 9px;margin-left:6px;vertical-align:middle}
+#stock-insights .sfi-desc{color:#a4b3cb;font-size:13px;margin:0;line-height:1.5}
+#stock-insights .sfi-update{padding:11px 18px;border:1px solid #6c94ff;background:#3b77ec;color:white;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+#stock-insights .sfi-update:hover{background:#285fca}
+#stock-insights .sfi-divider{border-bottom:1px solid #33394e;margin:18px 0}
+#stock-insights .sfi-section-head{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:14px;align-items:center;margin:15px 0 10px}
+#stock-insights .sfi-section-head span{color:#99a9c4;font-size:11px;font-weight:400;text-align:right}
+#stock-insights .sfi-grid{display:grid;gap:12px}
+#stock-insights .sfi-market{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+#stock-insights .sfi-finance{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stock-insights .sfi-tile{background:#131a29;border:1px solid #303c54;border-radius:10px;min-height:104px;padding:17px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+#stock-insights .sfi-price{background:linear-gradient(135deg,#1d2c49,#141e31);border-color:#42659b}
+#stock-insights .sfi-label{color:#b0c0d9;font-size:12px}
+#stock-insights .sfi-value{font-size:23px;line-height:1.2;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#stock-insights .sfi-note{color:#95a9c7;font-size:11px;line-height:1.5}
+#stock-insights .sfi-empty{color:#9caac2;font-size:17px}
+#stock-insights .sfi-warn{color:#f4c568!important}
+#stock-insights .sfi-footer{margin-top:18px;padding-top:14px;border-top:1px solid #30394d;color:#99a9c4;font-size:11px;line-height:1.6;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:800px){ #stock-insights .sfi-finance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){ #stock-insights{padding:16px}#stock-insights .sfi-market{grid-template-columns:1fr}#stock-insights .sfi-finance{grid-template-columns:repeat(2,minmax(0,1fr))}#stock-insights .sfi-tile{padding:12px;min-height:98px}#stock-insights .sfi-section-head{display:block}#stock-insights .sfi-section-head span{display:block;text-align:left;margin-top:5px}}
+</style>
+<script>
+(function(){const root=document.getElementById('stock-insights');if(!root)return;root.querySelectorAll('form').forEach(form=>form.addEventListener('submit',()=>{const b=form.querySelector('button');b.disabled=true;b.textContent='正在更新資料…';}));})();
+</script>
+{% endif %}

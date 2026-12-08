@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Journal - 登入 / 註冊</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .tab-group {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #282c40;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            color: #718096;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            color: #8b5cf6;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .alert-error { color: #f87171; font-size: 0.85rem; margin-bottom: 12px; text-align: center; }
+        .alert-success { color: #4ade80; font-size: 0.85rem; margin-bottom: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2 style="margin-bottom: 4px; text-align: center;">Stock Journal</h2>
+            <p style="text-align: center; color: #718096; margin-bottom: 20px;">交易紀錄 × 智慧分析</p>
+            
+            <div class="tab-group">
+                <button class="tab-btn {% if not is_register %}active{% endif %}" onclick="switchAuthTab('login-form', this)">會員登入</button>
+                <button class="tab-btn {% if is_register %}active{% endif %}" onclick="switchAuthTab('register-form', this)">註冊帳號</button>
+            </div>
+
+            {% if error %}<p class="alert-error">{{ error }}</p>{% endif %}
+            {% if reg_error %}<p class="alert-error">{{ reg_error }}</p>{% endif %}
+            {% if success %}<p class="alert-success">{{ success }}</p>{% endif %}
+
+            <!-- 登入表單 -->
+            <form id="login-form" action="/login" method="POST" class="auth-form {% if not is_register %}active{% endif %}">
+                <div class="form-group">
+                    <label>使用者帳號</label>
+                    <input type="text" name="username" placeholder="請輸入帳號" required>
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <input type="password" name="password" placeholder="請輸入密碼" required>
+                </div>
+                <button type="submit" class="btn-submit">登入系統</button>
+            </form>
+
+            <!-- 註冊表單 -->
+            <form id="register-form" action="/register" method="POST" class="auth-form {% if is_register %}active{% endif %}">
+                <div class="form-group">
+                    <label>自訂帳號</label>
+                    <input type="text" name="username" placeholder="請設定帳號" required>
+                </div>
+                <div class="form-group">
+                    <label>設定密碼</label>
+                    <input type="password" name="password" placeholder="請設定密碼" required>
+                </div>
+                <div class="form-group">
+                    <label>確認密碼</label>
+                    <input type="password" name="confirm_password" placeholder="再次輸入密碼" required>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: #8b5cf6;">立即註冊</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchAuthTab(formId, btn) {
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(formId).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

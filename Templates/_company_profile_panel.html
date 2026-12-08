@@ -1,0 +1,180 @@
+{#
+  股票投資日誌｜擴充公司基本資料分頁
+  只需要在原有 Templates/company_detail.html 的理想位置新增：
+  {% include '_company_profile_panel.html' %}
+  app.py 的 /stock/<symbol> 已經會傳入 company_extra。
+#}
+{% if company_extra is defined and company_extra %}
+<section class="cpi" id="company-info-enhanced" aria-label="完整公司基本資料">
+  <div class="cpi-top">
+    <div>
+      <p class="cpi-eyebrow">股票投資日誌 · COMPANY PROFILE</p>
+      <h2>公司基本資料 <span class="cpi-code">{{ company_extra.code }}</span></h2>
+      <p class="cpi-subtitle">{{ company_extra.name }} <span>・</span> {{ company_extra.market }} <span>・</span> {{ company_extra.industry_name }}</p>
+    </div>
+  </div>
+
+  <nav class="cpi-tabs" role="tablist" aria-label="公司資料分類">
+    <button class="cpi-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="cpi-company" id="cpi-tab-company" data-target="cpi-company">公司資料</button>
+    <button class="cpi-tab" type="button" role="tab" aria-selected="false" aria-controls="cpi-contact" id="cpi-tab-contact" data-target="cpi-contact" tabindex="-1">聯絡資訊</button>
+    <button class="cpi-tab" type="button" role="tab" aria-selected="false" aria-controls="cpi-industry" id="cpi-tab-industry" data-target="cpi-industry" tabindex="-1">產業分類</button>
+    <button class="cpi-tab" type="button" role="tab" aria-selected="false" aria-controls="cpi-financial" id="cpi-tab-financial" data-target="cpi-financial" tabindex="-1">財務資訊</button>
+  </nav>
+
+  {% macro fields(rows) %}
+    <dl class="cpi-fields">
+      {% for row in rows %}
+        <div class="cpi-field">
+          <dt>{{ row.label }}</dt>
+          <dd>
+            {% if row.href and row.value != '尚無資料' %}
+              <a href="{{ row.href }}" {% if row.href.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ row.value }} <span class="cpi-link-symbol" aria-hidden="true">↗</span></a>
+            {% elif row.value == '尚無資料' %}
+              <span class="cpi-empty">尚無資料</span>
+            {% else %}
+              <span>{{ row.value }}</span>
+            {% endif %}
+            {% if row.hint %}<small class="cpi-hint">{{ row.hint }}</small>{% endif %}
+          </dd>
+        </div>
+      {% endfor %}
+    </dl>
+  {% endmacro %}
+
+  <div class="cpi-panel" id="cpi-company" role="tabpanel" aria-labelledby="cpi-tab-company">
+    <h3>公司資料</h3>
+    <p class="cpi-panel-desc">公司名稱、成立與上市日期、資本規模及主要業務。</p>
+    {{ fields(company_extra.company_fields) }}
+  </div>
+
+  <div class="cpi-panel" id="cpi-contact" role="tabpanel" aria-labelledby="cpi-tab-contact" hidden>
+    <h3>聯絡資訊</h3>
+    <p class="cpi-panel-desc">電話、地址及電子信箱可直接點擊；其餘資料以已下載的公司檔案為準。</p>
+    {{ fields(company_extra.contact_fields) }}
+  </div>
+
+  <div class="cpi-panel" id="cpi-industry" role="tabpanel" aria-labelledby="cpi-tab-industry" hidden>
+    <h3>產業分類</h3>
+    <p class="cpi-panel-desc">先顯示官方產業代碼與上市、上櫃類別，不憑空標註概念股或集團股。</p>
+    {{ fields(company_extra.industry_fields) }}
+  </div>
+
+  <div class="cpi-panel" id="cpi-financial" role="tabpanel" aria-labelledby="cpi-tab-financial" hidden>
+    <h3>財務數據已整合在上方總覽</h3>
+    <p class="cpi-panel-desc">為了避免重複資訊，本益比、EPS、市值、殖利率、股價淨值比及最近收盤價統一集中在上方「個股數據總覽」，不再顯示成交量、預估本益比或月營收柱狀圖。</p>
+    <a href="#stock-insights" class="cpi-refresh-button" style="display:inline-block;text-decoration:none">↑ 查看完整財務總覽</a>
+  </div>
+
+  <div class="cpi-bottom">
+    <span>公司資料更新日期：{{ company_extra.profile_updated or '未知' }}</span>
+    <span>資料來源：上市／上櫃公司公開資料、本機股價快取</span>
+    {% if company_extra.market_cap_note %}
+      <span>{{ company_extra.market_cap_note }}</span>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+/* 僅影響本區塊，不覆蓋原本 dashboard / K 線圖 CSS */
+#company-info-enhanced {
+  --cpi-bg: #111d30; --cpi-panel: #17263c; --cpi-border: #2c3c54;
+  --cpi-main: #f3f6fb; --cpi-muted: #aebdd3; --cpi-blue: #58baff;
+  box-sizing: border-box; width: 100%; max-width: 1080px; margin: 24px auto;
+  overflow: hidden; background: var(--cpi-bg); color: var(--cpi-main);
+  border: 1px solid var(--cpi-border); border-radius: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  box-shadow: 0 15px 40px rgba(0,0,0,.12);
+}
+#company-info-enhanced *, #company-info-enhanced *::before, #company-info-enhanced *::after {box-sizing: border-box;}
+#company-info-enhanced .cpi-top {padding: 25px 28px 21px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;}
+#company-info-enhanced .cpi-eyebrow {margin: 0 0 9px; color: #94a8c1; font-size: 11px; letter-spacing: 1.7px; font-weight: 700;}
+#company-info-enhanced h2 {margin: 0; font-size: clamp(22px, 3vw, 28px); color: var(--cpi-main); line-height: 1.35;}
+#company-info-enhanced .cpi-code {font-size: 14px; margin-left: 8px; background: #263c58; padding: 4px 9px; border-radius: 7px; color: #b7d8f1; vertical-align: middle;}
+#company-info-enhanced .cpi-subtitle {margin: 10px 0 0; color: var(--cpi-muted); font-size: 14px;}
+#company-info-enhanced .cpi-subtitle span {color: #617995; padding: 0 3px;}
+#company-info-enhanced .cpi-price-box {background: #1e3249; border: 1px solid #314962; border-radius: 12px; padding: 12px 17px; min-width: 190px; display: grid; gap: 3px;}
+#company-info-enhanced .cpi-price-box span {font-size: 12px; color: #bfd0e3;}
+#company-info-enhanced .cpi-price-box strong {font-size: 25px; color: #ffdf94; font-variant-numeric: tabular-nums;}
+#company-info-enhanced .cpi-price-box small {font-size: 11px; color: #a4b7cf;}
+#company-info-enhanced .cpi-tabs {display: flex; background: #10192a; border-block: 1px solid var(--cpi-border); gap: 3px; padding: 7px 12px; overflow-x: auto; scrollbar-width: thin;}
+#company-info-enhanced .cpi-tab {font: inherit; font-weight: 600; font-size: 14px; white-space: nowrap; color: #afc0d6; border: 0; border-radius: 8px; padding: 12px 18px; background: transparent; cursor: pointer; flex: 1 0 auto;}
+#company-info-enhanced .cpi-tab:hover {background: #21354d; color: #fff;}
+#company-info-enhanced .cpi-tab:focus-visible {outline: 2px solid #85d1ff; outline-offset: -2px;}
+#company-info-enhanced .cpi-tab.is-active {background: #254464; color: #73c5ff;}
+#company-info-enhanced .cpi-panel {padding: 24px 28px 28px;}
+#company-info-enhanced .cpi-panel[hidden] {display: none !important;}
+#company-info-enhanced h3 {margin: 0; font-size: 19px; color: var(--cpi-main);}
+#company-info-enhanced .cpi-panel-desc {margin: 7px 0 18px; color: var(--cpi-muted); font-size: 13px; line-height: 1.6;}
+#company-info-enhanced .cpi-fields {display: grid; margin: 0; gap: 0; border: 1px solid var(--cpi-border); border-radius: 10px; overflow: hidden;}
+#company-info-enhanced .cpi-field {display: grid; grid-template-columns: minmax(118px, 26%) 1fr; border-bottom: 1px solid var(--cpi-border); min-height: 59px; align-items: stretch;}
+#company-info-enhanced .cpi-field:last-child {border-bottom: 0;}
+#company-info-enhanced .cpi-field dt, #company-info-enhanced .cpi-field dd {margin: 0; display: flex; align-items: flex-start; justify-content: center; flex-direction: column; padding: 15px 16px; line-height: 1.65; min-width: 0; overflow-wrap: anywhere;}
+#company-info-enhanced .cpi-field dt {background: #192a40; color: #b2c2d5; font-size: 14px; font-weight: 600;}
+#company-info-enhanced .cpi-field dd {background: #122033; color: #f0f5ff; font-size: 15px;}
+#company-info-enhanced .cpi-field dd a {color: #5dc4ff; text-decoration: none;}
+#company-info-enhanced .cpi-field dd a:hover {text-decoration: underline;}
+#company-info-enhanced .cpi-link-symbol {font-size: 12px;}
+#company-info-enhanced .cpi-empty {color: #8a9ab0;}
+#company-info-enhanced .cpi-hint {font-size: 11px; margin-top: 4px; font-weight: 400; color: #9baec5; line-height: 1.5;}
+#company-info-enhanced .cpi-refresh-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+#company-info-enhanced .cpi-refresh-actions form {margin:0;}
+#company-info-enhanced .cpi-refresh-button {border:1px solid #3485c7;border-radius:8px;padding:11px 16px;background:#275c9a;color:white;font:inherit;font-weight:600;font-size:13px;cursor:pointer;}
+#company-info-enhanced .cpi-refresh-button.secondary {background:#213952;border-color:#45698a;}
+#company-info-enhanced .cpi-refresh-button:hover {filter:brightness(1.14);}
+#company-info-enhanced .cpi-refresh-button:disabled {opacity:.65;cursor:progress;}
+#company-info-enhanced .cpi-fetch-note {color:#a6bcd3;font-size:12px;line-height:1.6;margin:9px 0 0;}
+#company-info-enhanced .cpi-tip {background: #1c3049; border: 1px solid #355472; color: #d4e3f3; border-radius: 10px; padding: 13px 16px; margin-top: 18px; font-size: 13px; line-height: 1.65;}
+#company-info-enhanced .cpi-tip p {margin: 5px 0 0;}
+#company-info-enhanced .cpi-bottom {display: grid; gap: 3px; border-top: 1px solid var(--cpi-border); padding: 13px 28px 18px; font-size: 11px; line-height: 1.7; color: #94a7bd;}
+@media (max-width: 640px) {
+  #company-info-enhanced {border-radius: 12px; margin: 14px auto;}
+  #company-info-enhanced .cpi-top, #company-info-enhanced .cpi-panel {padding: 19px 15px;}
+  #company-info-enhanced .cpi-price-box {width: 100%;}
+  #company-info-enhanced .cpi-tabs {padding: 6px;}
+  #company-info-enhanced .cpi-tab {padding: 11px 13px; font-size: 13px;}
+  #company-info-enhanced .cpi-field {grid-template-columns: minmax(98px, 36%) minmax(0, 1fr);}
+  #company-info-enhanced .cpi-field dt, #company-info-enhanced .cpi-field dd {padding: 12px 11px; font-size: 13px;}
+  #company-info-enhanced .cpi-bottom {padding: 12px 15px 16px;}
+}
+</style>
+<script>
+(function () {
+  const root = document.getElementById('company-info-enhanced');
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll('.cpi-tab'));
+  function activate(tab) {
+    tabs.forEach(function (item) {
+      const isSelected = item === tab;
+      item.classList.toggle('is-active', isSelected);
+      item.setAttribute('aria-selected', String(isSelected));
+      item.tabIndex = isSelected ? 0 : -1;
+      const panel = document.getElementById(item.dataset.target);
+      if (panel) panel.hidden = !isSelected;
+    });
+  }
+  if (new URLSearchParams(window.location.search).get('tab') === 'financial') {
+    const financeTab = root.querySelector('[data-target="cpi-financial"]');
+    if (financeTab) activate(financeTab);
+  }
+  root.querySelectorAll('.cpi-refresh-actions form').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      root.querySelectorAll('.cpi-refresh-button').forEach(function (button) {
+        button.disabled = true;
+        button.textContent = '正在從資料來源更新…';
+      });
+    });
+  });
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(tab); });
+    tab.addEventListener('keydown', function (event) {
+      let target = null;
+      if (event.key === 'ArrowRight') target = tabs[(i + 1) % tabs.length];
+      else if (event.key === 'ArrowLeft') target = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (event.key === 'Home') target = tabs[0];
+      else if (event.key === 'End') target = tabs[tabs.length - 1];
+      if (target) { event.preventDefault(); activate(target); target.focus(); }
+    });
+  });
+})();
+</script>
+{% endif %}

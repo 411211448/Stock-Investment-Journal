@@ -1,0 +1,23 @@
+{
+  "code": "2546",
+  "date_checked": "2026-11-16",
+  "note": "快取為公告或公開歷史資料，不保證即時。Forward P/E 缺少分析師一致預測時不得填值。",
+  "prices": {
+    "date": "2026-11-13",
+    "close": 93.5,
+    "volume_shares": 137000,
+    "source": "https://stockwon.tw/stock/2546"
+  },
+  "valuation": {
+    "date": "2026-11-13",
+    "source": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
+  },
+  "reported_eps": {
+    "as_of": "2026-Q3 YTD",
+    "source": "https://openapi.twse.com.tw/v1/opendata/t187ap14_L"
+  },
+  "monthly": {
+    "through": "2026-10",
+    "source": "https://twmarketdata.com/zh-TW/stock/2546"
+  }
+}

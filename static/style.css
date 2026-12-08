@@ -1,0 +1,1030 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #0f111a;
+    color: #e2e8f0;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 側邊欄樣式 */
+.sidebar {
+    width: 240px;
+    background-color: #161824;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #232738;
+}
+
+.brand-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.brand-subtitle {
+    font-size: 0.8rem;
+    color: #718096;
+    margin-bottom: 30px;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    color: #a0aec0;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: #2b265e;
+    color: #8b5cf6;
+}
+
+.logout-btn {
+    color: #f87171;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+/* 主要內容區域 */
+.main-content {
+    flex: 1;
+    padding: 32px;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.user-badge {
+    background: #232738;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* 卡片網格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background-color: #1a1d2d;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #282c40;
+}
+
+.card-title {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.card-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* 內容板塊網格 */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 20px;
+}
+
+/* 表單元件 */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #121420;
+    border: 1px solid #282c40;
+    border-radius: 6px;
+    color: #fff;
+    outline: none;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background-color: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #4f46e5;
+}
+
+/* 頁面切換內容隱藏 */
+.page-section {
+    display: none;
+}
+.page-section.active {
+    display: block;
+}
+
+/* 登入頁專用樣式 */
+.login-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 360px;
+    background: #1a1d2d;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #282c40;
+}
+/* =========================
+   我的策略 / 建立策略 / 選股結果
+   ========================= */
+
+.strategy-card {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.strategy-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.strategy-subtitle {
+    color: var(--text-sub);
+    margin-bottom: 15px;
+}
+
+.strategy-button {
+    background: var(--primary-purple);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.strategy-button:hover {
+    opacity: 0.9;
+}
+
+.strategy-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-main);
+}
+
+.strategy-result {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.strategy-score {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.condition-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    background: #10b981;
+    color: white;
+    font-size: 13px;
+}
+/* =========================================
+   我的策略
+   ========================================= */
+
+.strategy-page {
+    padding: 10px 5px 30px;
+}
+
+
+/* 標題 */
+
+.strategy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.strategy-header h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.strategy-header p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 14px;
+}
+
+
+/* 按鈕 */
+
+.strategy-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    background: var(--primary-purple);
+    color: white;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.strategy-primary-btn:hover {
+    opacity: 0.9;
+}
+
+
+/* 返回按鈕 */
+
+.strategy-back-btn {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 16px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    color: var(--text-main);
+
+    text-decoration: none;
+
+    background: white;
+}
+
+.strategy-back-btn:hover {
+    background: var(--input-bg);
+}
+
+
+/* =========================================
+   我的策略列表
+   ========================================= */
+
+.strategy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.strategy-card {
+    display: flex;
+    align-items: center;
+
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 18px 20px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+
+.strategy-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef2ff;
+
+    font-size: 22px;
+
+    margin-right: 15px;
+}
+
+
+.strategy-info {
+    flex: 1;
+}
+
+
+.strategy-name-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.strategy-name-row h3 {
+    margin: 0;
+
+    font-size: 17px;
+}
+
+
+.strategy-type {
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+
+.strategy-stats {
+    display: flex;
+    gap: 45px;
+}
+
+.strategy-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.strategy-stats span {
+    color: var(--text-sub);
+
+    font-size: 12px;
+}
+
+.strategy-stats strong {
+    font-size: 15px;
+}
+
+
+.profit-text {
+    color: #10b981;
+}
+
+
+.strategy-status {
+    margin-right: 25px;
+}
+
+.strategy-status span {
+    background: #d1fae5;
+
+    color: #059669;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+
+.strategy-actions {
+    display: flex;
+    gap: 8px;
+}
+
+
+.strategy-outline-btn {
+    padding: 8px 14px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 7px;
+
+    color: #334155;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    background: white;
+}
+
+.strategy-outline-btn:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================================
+   建立策略
+   ========================================= */
+
+.strategy-breadcrumb {
+    color: var(--text-sub);
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+/* 策略類型 */
+
+.strategy-type-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+.strategy-type-card {
+    position: relative;
+
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 25px;
+
+    cursor: pointer;
+
+    text-align: center;
+
+    transition: 0.2s;
+}
+
+
+.strategy-type-card:hover {
+    border-color: #6366f1;
+
+    box-shadow: 0 3px 12px rgba(99,102,241,0.12);
+}
+
+
+.strategy-type-card input {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+}
+
+
+.type-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 12px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eef2ff;
+
+    font-size: 25px;
+}
+
+
+.type-icon.green {
+    background: #ecfdf5;
+}
+
+
+.type-icon.purple {
+    background: #f5f3ff;
+}
+
+
+.strategy-type-card h3 {
+    margin: 0 0 6px;
+
+    font-size: 17px;
+}
+
+
+.strategy-type-card p {
+    margin: 0;
+
+    color: var(--text-sub);
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   條件區
+   ========================================= */
+
+.strategy-condition-box {
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 25px;
+}
+
+
+.condition-header {
+    margin-bottom: 25px;
+}
+
+
+.condition-header h3 {
+    margin: 0 0 6px;
+}
+
+
+.condition-header p {
+    color: var(--text-sub);
+
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+.strategy-form-section {
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+.strategy-form-section h4 {
+    margin: 0 0 15px;
+}
+
+
+.strategy-form-section > label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+}
+
+
+.strategy-input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 7px;
+
+    background: var(--input-bg);
+
+    color: var(--text-main);
+
+    outline: none;
+}
+
+
+.strategy-input:focus {
+    border-color: #6366f1;
+}
+
+
+/* 條件 */
+
+.condition-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+
+.condition-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+
+.condition-item:hover {
+    background: #f8fafc;
+}
+
+
+.condition-item input {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* 風險 */
+
+.risk-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+
+.risk-grid label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+}
+
+
+/* 底部 */
+
+.strategy-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* =========================================
+   選股結果
+   ========================================= */
+
+.result-summary {
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.result-summary > div {
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 16px 20px;
+
+    min-width: 150px;
+}
+
+
+.result-summary span {
+    display: block;
+
+    color: var(--text-sub);
+
+    font-size: 12px;
+
+    margin-bottom: 6px;
+}
+
+
+.result-summary strong {
+    font-size: 20px;
+}
+
+
+.strategy-result-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.result-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 18px;
+}
+
+
+.result-stock-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #eef2ff;
+
+    font-size: 20px;
+}
+
+
+.result-stock-info {
+    width: 150px;
+}
+
+
+.result-stock-info h3 {
+    margin: 0 0 5px;
+
+    font-size: 16px;
+}
+
+
+.result-stock-info span {
+    color: var(--text-sub);
+
+    font-size: 13px;
+}
+
+
+.result-score {
+    width: 100px;
+}
+
+
+.result-score span {
+    display: block;
+
+    color: var(--text-sub);
+
+    font-size: 12px;
+
+    margin-bottom: 5px;
+}
+
+
+.result-score strong {
+    font-size: 17px;
+
+    color: #10b981;
+}
+
+
+.result-conditions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    flex: 1;
+}
+
+
+.result-conditions span {
+    background: #ecfdf5;
+
+    color: #059669;
+
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   空白畫面
+   ========================================= */
+
+.strategy-empty {
+    background: white;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 60px 20px;
+
+    text-align: center;
+}
+
+
+.empty-icon {
+    font-size: 45px;
+
+    margin-bottom: 15px;
+}
+
+
+.strategy-empty h3 {
+    margin-bottom: 8px;
+}
+
+
+.strategy-empty p {
+    color: var(--text-sub);
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   手機版
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .strategy-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+
+    .strategy-card {
+        flex-wrap: wrap;
+
+        gap: 15px;
+    }
+
+
+    .strategy-stats {
+        gap: 20px;
+    }
+
+
+    .strategy-status {
+        margin-right: 0;
+    }
+
+
+    .strategy-type-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .condition-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .risk-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .result-card {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* 修正：舊版策略 CSS 覆蓋深色版 dashboard.html 的問題 */
+.strategy-page .strategy-card,
+.strategy-page .strategy-type-card,
+.strategy-page .strategy-condition-box,
+.strategy-page .result-summary > div,
+.strategy-page .result-card,
+.strategy-page .strategy-empty {
+    background: #1c1e2e;
+    color: #f3f4f6;
+    border: 1px solid #2e3248;
+}
+.strategy-page .strategy-back-btn,
+.strategy-page .strategy-outline-btn {
+    background: #25283b;
+    color: #f3f4f6;
+    border: 1px solid #2e3248;
+}
+.strategy-page .strategy-back-btn:hover,
+.strategy-page .strategy-outline-btn:hover {
+    background: #343955;
+}
+.strategy-page .strategy-type-card:hover,
+.strategy-page .condition-item:hover { background: #25283b; }
+.strategy-page .strategy-type,
+.strategy-page .strategy-icon,
+.strategy-page .result-stock-icon { background: rgba(99,102,241,.18); color: #c4b5fd; }
+.strategy-page .result-conditions span { background: rgba(16,185,129,.14); color: #6ee7b7; }
+.strategy-page .strategy-condition-box label { color: #d1d5db; }
+.strategy-page .strategy-input { background: #121420; color: #f3f4f6; border-color: #2e3248; }
+.strategy-page .result-summary strong,
+.strategy-page .strategy-empty h3,
+.strategy-page .result-stock-info h3 { color: #f3f4f6; }
+.strategy-page .strategy-empty p,
+.strategy-page .result-summary span { color: #9ca3af; }
+.strategy-page .strategy-primary-btn { background: #6366f1; color: #fff; }
+
+/* AI panel theme harmonization */
+.ai-wrap .ai-summary { background:#252b4b; color:#e4eafd; }
+.ai-wrap .ai-summary b {color:#a5b4fc;}
+.ai-wrap .ai-form label,.ai-wrap .ai-metric .t,.ai-wrap .ai-metric .s,.ai-wrap .ai-foot {color:#9ca3af;}
+.ai-wrap .ai-inst th,.ai-wrap .ai-inst td {border-color:#2e3248;}
+.ai-wrap .ai-form input,.ai-wrap .ai-form select {background:#121420;color:#f3f4f6;border-color:#2e3248;}

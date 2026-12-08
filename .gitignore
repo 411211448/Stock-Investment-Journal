@@ -1,0 +1,16 @@
+# Local environment and private user data
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+trading.db
+trading.db-*
+database_backups/
+*.log
+*.lock
+price_job_status.json
+stock_price_update_status.json
+.vscode/

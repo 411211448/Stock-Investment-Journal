@@ -1,0 +1,682 @@
+{# 在 dashboard.html 的 {% if page == 'ai_coach' %} 區塊內加上：{% include '_ai_analysis.html' %} #}
+
+<style>
+/* ===== 個股分析：深色專業儀表板 ===== */
+.ai-wrap {
+  --ai-panel: #202337;
+  --ai-panel-soft: #191d2e;
+  --ai-border: rgba(148, 163, 184, .18);
+  --ai-muted: #a5aec3;
+  --ai-text: #f4f6fc;
+  --ai-purple: #818cf8;
+  --ai-green: #34d399;
+  --ai-red: #fb7185;
+  --ai-amber: #fbbf24;
+  width: 100%;
+  max-width: 1180px;
+  min-width: 0;
+  margin: 0 auto;
+  color: var(--ai-text);
+  box-sizing: border-box;
+}
+.ai-wrap *, .ai-wrap *::before, .ai-wrap *::after { box-sizing: border-box; }
+
+.ai-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0 22px;
+}
+.ai-heading h2 {
+  margin: 0 0 7px;
+  color: var(--ai-text);
+  font-size: clamp(23px, 3vw, 29px);
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.ai-heading p {
+  margin: 0;
+  color: var(--ai-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ai-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  padding: 9px 13px;
+  border: 1px solid var(--ai-border);
+  border-radius: 10px;
+  background: rgba(129, 140, 248, .09);
+  color: #dbe2ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ai-symbol-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ai-purple);
+  box-shadow: 0 0 12px rgba(129, 140, 248, .7);
+}
+
+.ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 16px;
+}
+.ai-metric {
+  position: relative;
+  min-width: 0;
+  min-height: 132px;
+  padding: 18px 17px;
+  overflow: hidden;
+  border: 1px solid var(--ai-border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(38, 43, 67, .98), rgba(28, 32, 49, .98));
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.ai-metric::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 17px; right: 17px;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--ai-purple), transparent);
+  opacity: .8;
+}
+.ai-metric .t {
+  margin-bottom: 12px;
+  color: var(--ai-muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.ai-metric .v {
+  color: var(--ai-text);
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.ai-metric .s {
+  margin-top: 8px;
+  color: #9ca8c0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.ai-up { color: var(--ai-green) !important; }
+.ai-down { color: var(--ai-red) !important; }
+.ai-neutral { color: var(--ai-amber) !important; }
+
+.ai-score-card {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr);
+  gap: 22px;
+  align-items: center;
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  border: 1px solid rgba(129, 140, 248, .3);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(99,102,241,.16), transparent 42%),
+    linear-gradient(135deg, #242943, #1c2032);
+}
+.ai-score-main { min-width: 0; }
+.ai-score-label {
+  color: var(--ai-muted);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.ai-score-verdict {
+  margin-bottom: 5px;
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 850;
+  line-height: 1.3;
+}
+.ai-score-number {
+  color: #d8def0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ai-score-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  min-width: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--ai-border);
+}
+.ai-score-details div {
+  min-width: 0;
+  color: #b9c3d8;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.ai-score-details div::before {
+  content: "•";
+  margin-right: 7px;
+  color: var(--ai-purple);
+}
+
+.ai-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 15px;
+  color: var(--ai-text);
+  font-size: 21px;
+  font-weight: 800;
+}
+.ai-section-title .ai-title-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: rgba(129,140,248,.15);
+  font-size: 17px;
+}
+.ai-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.ai-info-card {
+  min-width: 0;
+  padding: 20px 21px;
+  border: 1px solid var(--ai-border);
+  border-radius: 14px;
+  background: var(--ai-panel);
+}
+.ai-info-card.strength { border-top: 3px solid rgba(52,211,153,.8); }
+.ai-info-card.risk { border-top: 3px solid rgba(251,191,36,.8); }
+.ai-info-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: var(--ai-text);
+  font-size: 16px;
+  font-weight: 750;
+}
+.ai-info-card ul { margin: 0; padding: 0; list-style: none; }
+.ai-info-card li {
+  position: relative;
+  margin: 0;
+  padding: 10px 0 10px 23px;
+  border-bottom: 1px solid rgba(148,163,184,.10);
+  color: #d5dced;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ai-info-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ai-info-card.strength li::before {
+  content: "✓"; position: absolute; left: 0; top: 10px;
+  color: var(--ai-green); font-weight: 900;
+}
+.ai-info-card.risk li::before {
+  content: "!"; position: absolute; left: 3px; top: 10px;
+  color: var(--ai-amber); font-weight: 900;
+}
+
+.ai-summary {
+  margin: 18px 0;
+  padding: 19px 21px;
+  border: 1px solid rgba(129,140,248,.24);
+  border-radius: 13px;
+  background: rgba(99,102,241,.10);
+  color: #dbe3fa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.ai-summary b {
+  display: block;
+  margin-bottom: 7px;
+  color: #c7d2fe;
+  font-size: 15px;
+}
+
+.ai-action-row {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0;
+}
+.analysis-photo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 19px;
+  border: 1px solid rgba(129,140,248,.45);
+  border-radius: 10px;
+  background: rgba(99,102,241,.18);
+  color: #e0e7ff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.analysis-photo-button:hover {
+  transform: translateY(-1px);
+  background: rgba(99,102,241,.3);
+  border-color: var(--ai-purple);
+}
+
+.ai-inst-wrap {
+  margin-top: 26px;
+  padding: 18px 20px;
+  border: 1px solid var(--ai-border);
+  border-radius: 14px;
+  background: var(--ai-panel);
+  overflow-x: auto;
+}
+.ai-inst {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: collapse;
+  color: #d9e0ef;
+  font-size: 13px;
+}
+.ai-inst caption {
+  padding: 0 0 13px;
+  color: var(--ai-text);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 750;
+}
+.ai-inst th, .ai-inst td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(148,163,184,.13);
+  text-align: right;
+  white-space: nowrap;
+}
+.ai-inst th {
+  color: var(--ai-muted);
+  background: rgba(148,163,184,.06);
+  font-weight: 650;
+}
+.ai-inst th:first-child, .ai-inst td:first-child { text-align: left; }
+.ai-inst tbody tr:last-child td { border-bottom: 0; }
+.ai-inst tbody tr:hover { background: rgba(129,140,248,.06); }
+
+.ai-foot {
+  display: block;
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-left: 3px solid rgba(148,163,184,.35);
+  border-radius: 0 8px 8px 0;
+  background: rgba(148,163,184,.06);
+  color: #9da8bd;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ai-error {
+  padding: 14px 16px;
+  border: 1px solid rgba(251,113,133,.35);
+  border-radius: 10px;
+  background: rgba(251,113,133,.10);
+  color: #fecdd3;
+}
+
+/* 分析規則圖片視窗 */
+.analysis-photo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(5, 8, 18, .88);
+  backdrop-filter: blur(7px);
+}
+.analysis-photo-modal.show { display: flex; }
+.analysis-photo-content {
+    position: relative;
+    width: 90vw;
+    max-width: 900px;
+    max-height: 85vh;
+    margin: auto;
+}
+
+.analysis-photo-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    margin: auto;
+    border-radius: 12px;
+}
+.analysis-photo-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f8fafc;
+  color: #111827;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+
+@media (max-width: 1050px) {
+  .ai-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ai-heading { margin-bottom: 18px; }
+  .ai-metrics { gap: 10px; }
+  .ai-metric { min-height: 120px; padding: 15px 13px; }
+  .ai-score-card { grid-template-columns: 1fr; gap: 15px; padding: 18px; }
+  .ai-score-details {
+    grid-template-columns: 1fr;
+    padding: 13px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ai-border);
+  }
+  .ai-cols { grid-template-columns: 1fr; gap: 12px; }
+  .ai-section-title { font-size: 19px; }
+}
+@media (max-width: 420px) {
+  .ai-metrics { grid-template-columns: 1fr 1fr; }
+  .ai-metric .v { font-size: 18px; }
+  .ai-metric .t { font-size: 12px; }
+  .ai-inst-wrap { padding: 13px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .analysis-photo-button { transition: none; }
+}
+
+
+
+
+.analysis-photo-button-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.formula-button {
+    background: #7040d8;
+    color: white;
+    border: 1px solid #a78bfa;
+}
+
+.formula-button:hover {
+    background: #5930b5;
+}
+
+
+
+
+
+
+</style>
+
+<div class="ai-wrap">
+  <div class="ai-heading">
+    <div>
+      <h2>個股分析</h2>
+      <p>整合三大法人買賣超與短期均線訊號，提供價格區間及風險參考。</p>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="ai-error">{{ error }}</div>
+  {% elif analysis %}
+    {% set p = analysis.price %}
+
+    <div class="ai-symbol">
+      <span class="ai-symbol-dot"></span>
+      {{ analysis.symbol }} <span>{{ analysis.name_zh }}</span>
+    </div>
+
+    <div class="ai-metrics">
+      <div class="ai-metric">
+        <div class="t">💰 買進價格</div>
+        <div class="v">{% if analysis.cost %}{{ '{:,.2f}'.format(analysis.cost.buy_price) }} 元{% else %}--{% endif %}</div>
+        <div class="s">{% if analysis.cost %}依你的交易日誌／輸入{% else %}尚無持股成本資料{% endif %}</div>
+      </div>
+
+      <div class="ai-metric">
+        <div class="t">🎯 建議賣出區間</div>
+        <div class="v ai-down">{{ '{:,.2f}'.format(p.sell_low) }}～{{ '{:,.2f}'.format(p.sell_high) }}</div>
+        <div class="s">{{ '已突破 5 日均價' if p.breakout else '尚未突破 5 日均價' }}</div>
+      </div>
+
+      <div class="ai-metric">
+      <div class="t">📈 預估每股價差</div>
+
+{% if analysis.cost %}
+
+  <div class="v">
+    <span class="{{ 'ai-up' if analysis.cost.spread_low < 0 else 'ai-down' if analysis.cost.spread_low > 0 else '' }}">
+      {{ '%+.2f'|format(analysis.cost.spread_low) }}
+    </span>
+    
+    <span class="{{ 'ai-up' if analysis.cost.spread_high < 0 else 'ai-down' if analysis.cost.spread_high > 0 else '' }}">
+      {{ '%+.2f'|format(analysis.cost.spread_high) }}
+    </span>
+    元
+  </div>
+
+  <div class="s">
+    預估獲利空間約
+    <span class="{{ 'ai-up' if analysis.cost.pct_low < 0 else 'ai-down' if analysis.cost.pct_low > 0 else '' }}">
+      {{ '%+.1f'|format(analysis.cost.pct_low) }}%
+    </span>
+    
+    <span class="{{ 'ai-up' if analysis.cost.pct_high < 0 else 'ai-down' if analysis.cost.pct_high > 0 else '' }}">
+      {{ '%+.1f'|format(analysis.cost.pct_high) }}%
+    </span>
+  </div>
+
+{% else %}
+
+  <div class="v">--</div>
+  <div class="s">輸入買進價格後顯示預估獲利空間</div>
+
+{% endif %}
+      </div>
+
+      <div class="ai-metric">
+        <div class="t">🛡️ 停損參考</div>
+        <div class="v ai-up">{{ '{:,.2f}'.format(p.stop_loss) }} 元</div>
+        <div class="s">{{ '跌回 5 日均價' if p.breakout else '近 5 日最低價' }}</div>
+      </div>
+    </div>
+
+    <section class="ai-score-card">
+      <div class="ai-score-main">
+        <div class="ai-score-label">📊 策略綜合評分</div>
+        <div class="ai-score-verdict ai-{{ analysis.tone }}">{{ analysis.verdict }}</div>
+        <div class="ai-score-number">評分 {{ '%+d'|format(analysis.score) }} 分</div>
+      </div>
+      {% if analysis.score_details %}
+        <div class="ai-score-details">
+          {% for detail in analysis.score_details %}
+            <div>{{ detail }}</div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="ai-score-details"><div>目前沒有額外評分細節。</div></div>
+      {% endif %}
+    </section>
+
+    <div class="ai-section-title">
+      <span class="ai-title-mark">🤖</span>
+      分析結果
+    </div>
+
+    <div class="ai-cols">
+      <section class="ai-info-card strength">
+        <h4>✅ 這些是你的優勢</h4>
+        <ul>
+          {% for t in analysis.pros %}
+            <li>{{ t }}</li>
+          {% else %}
+            <li>目前沒有明顯優勢訊號</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="ai-info-card risk">
+        <h4>⚠️ 需要注意的風險</h4>
+        <ul>
+          {% for t in analysis.risks %}
+            <li>{{ t }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <div class="ai-action-row">
+      <button type="button" class="analysis-photo-button" onclick="openAnalysisPhoto()">
+        🖼️ 查看分析規則說明
+      </button>
+
+ <button
+        type="button"
+        class="analysis-photo-button formula-button"
+        onclick="openSellRangeFormula()">
+        🧮 建議賣出區間計算公式
+    </button>
+
+    </div>
+
+    <div class="ai-summary">
+      <b>🤖 分析總結</b>
+      {{ analysis.summary }}
+    </div>
+
+    {% if analysis.institutional_days %}
+      <div class="ai-inst-wrap">
+        <table class="ai-inst">
+          <caption>近 {{ analysis.institutional_days|length }} 個交易日三大法人買賣超（張）</caption>
+          <thead>
+            <tr><th>日期</th><th>外資</th><th>投信</th><th>自營商</th></tr>
+          </thead>
+          <tbody>
+            {% for r in analysis.institutional_days %}
+              <tr>
+                <td>{{ r.date }}</td>
+                {% for k in ['foreign','trust','dealer'] %}
+                  <td class="{{ 'ai-up' if r[k] > 0 else ('ai-down' if r[k] < 0 else '') }}">{{ '{:+,.0f}'.format(r[k] / 1000) }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <p class="ai-foot">分析時間 {{ analysis.generated_at }}。本分析依公開數據以規則計算，僅供參考，不構成投資建議，請自行評估風險。</p>
+  {% endif %}
+</div>
+
+<!-- 個股分析規則圖片視窗：保留單一 modal，避免原檔重複 ID -->
+<div id="analysisPhotoModal" class="analysis-photo-modal" onclick="closeAnalysisPhotoOnBackdrop(event)" aria-hidden="true">
+  <div class="analysis-photo-content" role="dialog" aria-modal="true" aria-label="個股分析策略評分規則">
+    <button type="button" class="analysis-photo-close" onclick="closeAnalysisPhoto()" aria-label="關閉">×</button>
+    <img class="analysis-photo-img" src="{{ url_for('static', filename='images/stock_analysis_rules.png') }}" data-fallback="{{ url_for('static', filename='image1.png') }}" onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; }" alt="個股分析策略評分規則">
+  </div>
+</div>
+
+
+
+<!-- 建議賣出區間公式圖片視窗 -->
+<div id="sellRangeFormulaModal"
+     class="analysis-photo-modal"
+     onclick="closeSellRangeFormula(event)">
+
+    <div class="analysis-photo-content">
+
+        <button type="button"
+                class="analysis-photo-close"
+                onclick="closeSellRangeFormula()">
+            ✕
+        </button>
+
+        <img
+            class="analysis-photo-img"
+            src="{{ url_for('static', filename='sell_range_formula.png') }}"
+            alt="建議賣出區間計算公式">
+
+    </div>
+</div>
+
+<script>
+function openAnalysisPhoto() {
+  const modal = document.getElementById("analysisPhotoModal");
+  if (!modal) return;
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeAnalysisPhoto() {
+  const modal = document.getElementById("analysisPhotoModal");
+  if (!modal) return;
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+}
+function closeAnalysisPhotoOnBackdrop(event) {
+  if (event.target && event.target.id === "analysisPhotoModal") {
+    closeAnalysisPhoto();
+  }
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeAnalysisPhoto();
+});
+</script>
+<script>
+
+// 開啟建議賣出區間公式
+function openSellRangeFormula() {
+    const modal = document.getElementById("sellRangeFormulaModal");
+
+    if (modal) {
+        modal.classList.add("show");
+    }
+}
+
+// 關閉建議賣出區間公式
+function closeSellRangeFormula(event) {
+
+    const modal = document.getElementById("sellRangeFormulaModal");
+
+    if (!modal) return;
+
+    // 點擊圖片以外的背景才關閉
+    if (!event || event.target.id === "sellRangeFormulaModal") {
+        modal.classList.remove("show");
+    }
+}
+
+// 按 ESC 關閉
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        const modal = document.getElementById("sellRangeFormulaModal");
+
+        if (modal) {
+            modal.classList.remove("show");
+        }
+    }
+});
+
+</script>
