@@ -7,8 +7,6 @@
   </a>
 </p>
 
-<h3 align="center">免下載・免安裝・直接操作</h3>
-
 <p align="center">
   <a href="https://youtu.be/r60zYjAJhT0">
     <img src="https://img.shields.io/badge/觀看專題介紹影片-FF0000?style=for-the-badge" width="350" alt="觀看專題介紹影片">
