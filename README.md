@@ -1,9 +1,9 @@
 
-<h2 align="center">🌐 線上系統展示｜Live Demo</h2>
+<h2 align="center">🚀 專題成果展示｜Project Demo</h2>
 
 <p align="center">
   <a href="https://stock-investment-journal.onrender.com">
-    <img src="https://img.shields.io/badge/LIVE_DEMO-立即體驗線上系統-6759D1?style=for-the-badge&logo=render&logoColor=white" width="420" alt="立即體驗線上系統">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-立即體驗線上系統-6759D1?style=for-the-badge&logo=render&logoColor=white" width="450" alt="立即體驗線上系統">
   </a>
 </p>
 
@@ -14,7 +14,28 @@
 請使用測試帳號及虛擬交易資料。
 </p>
 
+<p align="center">
+  <a href="https://youtu.be/r60zYjAJhT0">
+    <img src="https://img.shields.io/badge/PROJECT_VIDEO-觀看專題介紹影片-FF0000?style=for-the-badge&logo=youtube&logoColor=white" width="450" alt="觀看專題介紹影片">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/r60zYjAJhT0">
+    <img src="https://img.youtube.com/vi/r60zYjAJhT0/hqdefault.jpg" width="650" alt="專題介紹影片預覽">
+  </a>
+</p>
+
+<p align="center">
+  <b>▲ 點擊上方圖片即可觀看完整專題介紹影片</b>
+</p>
+
+<p align="center">
+股票搜尋 × 交易日誌 × 選股策略 × 個股分析
+</p>
+
 ---
+
 
 
 # 股票投資學習日誌系統平台
