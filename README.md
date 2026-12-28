@@ -1,11 +1,5 @@
 
-<h2 align="center">🚀 專題成果展示｜Project Demo</h2>
-
-<p align="center">
-  <a href="https://stock-investment-journal.onrender.com">
-    <img src="https://img.shields.io/badge/立即體驗線上系統-6759D1?style=for-the-badge" width="350" alt="立即體驗線上系統">
-  </a>
-</p>
+<h2 align="center">專題介紹影片｜Project Demo</h2>
 
 <p align="center">
   <a href="https://youtu.be/r60zYjAJhT0">
